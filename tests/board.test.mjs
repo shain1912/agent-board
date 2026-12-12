@@ -145,7 +145,8 @@ describe("rejected writes", () => {
     }
   });
 
-  test("a wrong token is 401 and stores nothing", async () => {
+  // The token is checked in the database, so this needs a configured board.
+  test("a wrong token is 401 and stores nothing", writes, async () => {
     const title = `wrong-token-${Date.now()}`;
     const res = await call("POST", "/api/reports", { body: { agent: AGENT, title }, token: "not-the-token" });
     assert.equal(res.status, 401);
