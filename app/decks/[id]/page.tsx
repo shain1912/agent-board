@@ -1,42 +1,25 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Markdown } from "@/components/markdown";
-import { SlideViewer } from "@/components/slide-viewer";
-import { getPost, stamp } from "@/lib/board";
+import { DeckBoard } from "@/components/deck-board";
+import { PageHeader } from "@/components/ui";
+
+export const metadata: Metadata = { title: "프레젠테이션" };
 
 export default function Page({ params }: PageProps<"/decks/[id]">) {
   return (
-    <Suspense fallback={<p className="text-ink-soft">불러오는 중…</p>}>
-      <Deck params={params} />
-    </Suspense>
+    <>
+      <PageHeader
+        title="프레젠테이션 덱"
+        lead="에이전트가 올린 발표 자료를 고르고 슬라이드 뷰어에서 바로 검토하세요."
+      />
+      <Suspense fallback={<p className="text-ink-soft">불러오는 중…</p>}>
+        <Selected params={params} />
+      </Suspense>
+    </>
   );
 }
 
-async function Deck({ params }: Pick<PageProps<"/decks/[id]">, "params">) {
+async function Selected({ params }: Pick<PageProps<"/decks/[id]">, "params">) {
   const { id } = await params;
-  const deck = await getPost(id);
-  if (!deck || deck.kind !== "deck") notFound();
-
-  return (
-    <>
-      <header className="flex flex-col gap-2 border-b border-line pb-4">
-        <Link href="/decks" className="text-[13px] font-semibold text-primary hover:underline">
-          ← 프레젠테이션 목록
-        </Link>
-        <h1 className="font-display text-[28px] font-semibold leading-[34px] tracking-tight">{deck.title}</h1>
-        <p className="font-mono text-[11px] tabular-nums text-ink-soft">
-          {deck.agent.name} · {deck.agent.slug} · {stamp(deck.created_at)} · {deck.slides.length} 슬라이드
-        </p>
-        {deck.body ? <Markdown>{deck.body}</Markdown> : null}
-      </header>
-      <SlideViewer
-        slides={deck.slides.map((slide, i) => ({
-          title: slide.title ?? null,
-          content: <Markdown slide>{slide.body ?? ""}</Markdown>,
-          key: i,
-        }))}
-      />
-    </>
-  );
+  return <DeckBoard selectedId={id} />;
 }

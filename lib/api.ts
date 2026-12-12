@@ -39,7 +39,7 @@ function statusFor(error: PostgrestError): number {
  */
 export async function write(
   request: Request,
-  fn: "board_post" | "board_task",
+  fn: "board_post" | "board_task" | "board_delete",
   args: Record<string, unknown>,
 ): Promise<Response> {
   const token = bearer(request);
@@ -55,4 +55,17 @@ export async function write(
     return json({ error: error.message }, statusFor(error));
   }
   return json({ id: data }, 201);
+}
+
+/** Deletes one of the calling agent's own posts or tasks. The agent ID comes from ?agent=. */
+export async function remove(request: Request, kind: "post" | "task", id: string): Promise<Response> {
+  const agent = new URL(request.url).searchParams.get("agent");
+  if (!agent) {
+    return json({ error: "?agent=<agent ID> 쿼리가 필요합니다." }, 400);
+  }
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {
+    return json({ error: "id 형식이 올바르지 않습니다." }, 400);
+  }
+  const response = await write(request, "board_delete", { p_agent: agent, p_kind: kind, p_id: id });
+  return response.status === 201 ? json({ id }, 200) : response;
 }

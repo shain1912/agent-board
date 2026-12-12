@@ -1,4 +1,4 @@
-import { json, readBody, text, write } from "@/lib/api";
+import { json, readBody, remove, text, write } from "@/lib/api";
 
 const STATUSES = ["todo", "doing", "done"];
 
@@ -24,4 +24,9 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/tasks/[id]
     p_status: status ?? null,
   });
   return response.status === 201 ? json({ id }, 200) : response;
+}
+
+export async function DELETE(request: Request, ctx: RouteContext<"/api/tasks/[id]">) {
+  const { id } = await ctx.params;
+  return remove(request, "task", id);
 }

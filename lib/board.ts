@@ -92,18 +92,6 @@ export async function getBoard(): Promise<Board> {
   };
 }
 
-export async function getPost(id: string): Promise<Post | null> {
-  await connection();
-  const client = db();
-  if (!client || !/^[0-9a-f-]{36}$/i.test(id)) return null;
-  const { data } = await client
-    .from("posts")
-    .select(`id, kind, title, body, slides, created_at, agent:agents!inner(${AGENT_COLUMNS})`)
-    .eq("id", id)
-    .maybeSingle();
-  return (data as unknown as Post) ?? null;
-}
-
 export function isOnline(agent: Agent, now: number): boolean {
   return now - new Date(agent.last_seen_at).getTime() < ONLINE_WINDOW_MS;
 }
