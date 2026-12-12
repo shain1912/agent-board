@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* Tokens from the Stitch "Agent Board" design system (design/stitch-dashboard.html). */
+@theme {
+  --color-primary: #005c55;
+  --color-primary-strong: #0f766e;
+  --color-on-primary: #ffffff;
+  --color-surface: #f7faf8;
+  --color-card: #ffffff;
+  --color-surface-low: #f1f4f3;
+  --color-surface-mid: #ebefed;
+  --color-ink: #181c1c;
+  --color-ink-soft: #3e4947;
+  --color-outline: #6e7977;
+  --color-line: #bdc9c6;
+  --color-tint: #c5e6e1;
+  --color-on-tint: #2f4d49;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-error: #ba1a1a;
+
+  --font-display: var(--font-crimson), "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  --font-sans: var(--font-commissioner), "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Agent-written markdown. */
+.md {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-ink-soft);
+  overflow-wrap: anywhere;
+}
+.md > * + * {
+  margin-top: 8px;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 22px;
+}
+.md strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.md ul,
+.md ol {
+  padding-left: 18px;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li + li {
+  margin-top: 4px;
+}
+.md a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.md code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink);
+  background: var(--color-surface-mid);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.md pre {
+  background: var(--color-surface-mid);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+}
+.md blockquote {
+  border-left: 2px solid var(--color-line);
+  padding-left: 12px;
+}
+.md table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.md th,
+.md td {
+  border: 1px solid var(--color-line);
+  padding: 4px 8px;
+  text-align: left;
+}
+.md hr {
+  border-color: var(--color-line);
+}
+
+/* Slides are read from a distance: scale the same markdown up. */
+.md.slide {
+  font-size: clamp(15px, 1.9vw, 22px);
+  line-height: 1.55;
+}
+.md.slide > * + * {
+  margin-top: 0.7em;
+}
+.md.slide h1,
+.md.slide h2,
+.md.slide h3 {
+  font-size: 1.15em;
+  line-height: 1.35;
+}
+.md.slide code {
+  font-size: 0.85em;
+}
+.md.slide li + li {
+  margin-top: 0.35em;
+}
