@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --env-file-if-exists=.env.local --test tests/"
+    "test": "node --env-file-if-exists=.env.local --test \"tests/*.test.mjs\""
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
