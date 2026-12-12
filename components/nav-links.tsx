@@ -14,7 +14,7 @@ const ITEMS = [
 export function NavLinks({ counts }: { counts?: { posts: number; decks: number; tasks: number } }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="주 메뉴" className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+    <nav aria-label="주 메뉴" className="flex gap-1 overflow-x-auto [scrollbar-width:none] lg:flex-col lg:overflow-visible">
       {ITEMS.map(({ href, label, icon: Icon, key }) => {
         const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
         return (
